@@ -1,0 +1,76 @@
+{
+  "rows": 29965,
+  "default_rate": 0.22125813449023862,
+  "codes": [
+    {
+      "code": -2,
+      "customers": 2750,
+      "default_rate": 0.13236363636363635,
+      "median_previous_bill": 1113.5,
+      "paid_in_full": 0.9286109573879358,
+      "median_share_paid": 1.0
+    },
+    {
+      "code": -1,
+      "customers": 5682,
+      "default_rate": 0.1678986272439282,
+      "median_previous_bill": 2379.0,
+      "paid_in_full": 0.7758586061458124,
+      "median_share_paid": 1.0
+    },
+    {
+      "code": 0,
+      "customers": 14737,
+      "default_rate": 0.12811291307593134,
+      "median_previous_bill": 48261.0,
+      "paid_in_full": 0.035212729159460394,
+      "median_share_paid": 0.05736169504225118
+    },
+    {
+      "code": 1,
+      "customers": 3667,
+      "default_rate": 0.34033269702754293,
+      "median_previous_bill": 6465.0,
+      "paid_in_full": 0.26701153999204136,
+      "median_share_paid": 0.03714365613330921
+    },
+    {
+      "code": 2,
+      "customers": 2666,
+      "default_rate": 0.691297824456114,
+      "median_previous_bill": 41456.5,
+      "paid_in_full": 0.04955820207452939,
+      "median_share_paid": 0.04940223298093074
+    },
+    {
+      "code": 3,
+      "customers": 322,
+      "default_rate": 0.7577639751552795,
+      "median_previous_bill": 18021.5,
+      "paid_in_full": 0.0,
+      "median_share_paid": 0.0
+    }
+  ],
+  "code_1_count_by_month": {
+    "1": 3667,
+    "2": 28,
+    "3": 4,
+    "4": 2,
+    "5": 0,
+    "6": 0
+  },
+  "code_2_count_by_month": {
+    "1": 2666,
+    "2": 3926,
+    "3": 3819,
+    "4": 3159,
+    "5": 2626,
+    "6": 2766
+  },
+  "not_late_to_2_months_late_in_one_month": 991,
+  "one_month_late_but_no_previous_bill": 1154,
+  "not_late_customers": 23169,
+  "share_of_defaults_not_late": 0.4835595776772247,
+  "never_late_in_6m": 19918,
+  "share_of_defaults_never_late": 0.3518853695324284
+}

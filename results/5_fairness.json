@@ -1,0 +1,127 @@
+{
+  "auc_with": 0.7910876554901325,
+  "auc_without": 0.7895802637669815,
+  "auc_gain_from_demographics_by_seed": [
+    0.0017736845154241454,
+    0.0018541975104557906,
+    0.0008942931435731438
+  ],
+  "groups": {
+    "with": {
+      "Women": {
+        "n": 14430,
+        "default_rate": 0.20817740817740818,
+        "mean_predicted": 0.20959657476896532,
+        "wrongly_flagged": 0.09705933835112901,
+        "caught": 0.4930093209054594
+      },
+      "Men": {
+        "n": 9542,
+        "default_rate": 0.24103961433661705,
+        "mean_predicted": 0.23852896608981225,
+        "wrongly_flagged": 0.12620822977078155,
+        "caught": 0.561304347826087
+      },
+      "Under 30": {
+        "n": 7676,
+        "default_rate": 0.23163105784262636,
+        "mean_predicted": 0.23093556259641973,
+        "wrongly_flagged": 0.11546286876907426,
+        "caught": 0.5371203599550056
+      },
+      "30 to 49": {
+        "n": 14176,
+        "default_rate": 0.21113148984198646,
+        "mean_predicted": 0.211218718127104,
+        "wrongly_flagged": 0.09934722346418672,
+        "caught": 0.5078516538590043
+      },
+      "50 and over": {
+        "n": 2120,
+        "default_rate": 0.25141509433962267,
+        "mean_predicted": 0.2517094536251008,
+        "wrongly_flagged": 0.14555765595463138,
+        "caught": 0.5572232645403377
+      },
+      "Graduate school": {
+        "n": 8473,
+        "default_rate": 0.19556237460167591,
+        "mean_predicted": 0.1950569730816266,
+        "wrongly_flagged": 0.08215962441314555,
+        "caught": 0.48098974049487025
+      },
+      "University": {
+        "n": 11250,
+        "default_rate": 0.23617777777777776,
+        "mean_predicted": 0.2344872165841913,
+        "wrongly_flagged": 0.1196322588153148,
+        "caught": 0.5336846066992849
+      },
+      "High school": {
+        "n": 3871,
+        "default_rate": 0.2485145957117024,
+        "mean_predicted": 0.25147790446044077,
+        "wrongly_flagged": 0.14403575111722242,
+        "caught": 0.5738045738045738
+      }
+    },
+    "without": {
+      "Women": {
+        "n": 14430,
+        "default_rate": 0.20817740817740818,
+        "mean_predicted": 0.2122922680693315,
+        "wrongly_flagged": 0.10021004726063364,
+        "caught": 0.5033288948069241
+      },
+      "Men": {
+        "n": 9542,
+        "default_rate": 0.24103961433661705,
+        "mean_predicted": 0.23450478419275275,
+        "wrongly_flagged": 0.12247997790665562,
+        "caught": 0.5439130434782609
+      },
+      "Under 30": {
+        "n": 7676,
+        "default_rate": 0.23163105784262636,
+        "mean_predicted": 0.2366995326165205,
+        "wrongly_flagged": 0.12309257375381485,
+        "caught": 0.5584926884139483
+      },
+      "30 to 49": {
+        "n": 14176,
+        "default_rate": 0.21113148984198646,
+        "mean_predicted": 0.208988829737865,
+        "wrongly_flagged": 0.09729053026915854,
+        "caught": 0.4968259271633812
+      },
+      "50 and over": {
+        "n": 2120,
+        "default_rate": 0.25141509433962267,
+        "mean_predicted": 0.24598623409401627,
+        "wrongly_flagged": 0.13736609955891618,
+        "caught": 0.5309568480300187
+      },
+      "Graduate school": {
+        "n": 8473,
+        "default_rate": 0.19556237460167591,
+        "mean_predicted": 0.19460283755353178,
+        "wrongly_flagged": 0.08245305164319248,
+        "caught": 0.47616173808086903
+      },
+      "University": {
+        "n": 11250,
+        "default_rate": 0.23617777777777776,
+        "mean_predicted": 0.2320265547233599,
+        "wrongly_flagged": 0.11939951123007099,
+        "caught": 0.5348136996612721
+      },
+      "High school": {
+        "n": 3871,
+        "default_rate": 0.2485145957117024,
+        "mean_predicted": 0.2535474658663426,
+        "wrongly_flagged": 0.14437951185974562,
+        "caught": 0.5686070686070686
+      }
+    }
+  }
+}

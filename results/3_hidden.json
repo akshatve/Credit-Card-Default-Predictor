@@ -1,0 +1,40 @@
+{
+  "n_not_late": 18515,
+  "not_late_default_rate": 0.13756413718606536,
+  "late_default_rate": 0.5052226498075866,
+  "auc_everyone": 0.7921705546000108,
+  "auc_late_only": 0.7439333548274425,
+  "auc_not_late_general_model": 0.697735921391271,
+  "auc_not_late_specialist": 0.6962108846668602,
+  "decile_default_rates": [
+    0.341792656587473,
+    0.20356371490280778,
+    0.18466522678185746,
+    0.15766738660907129,
+    0.12904967602591794,
+    0.1085899513776337,
+    0.09886547811993517,
+    0.06050783360345759,
+    0.05780659103187466,
+    0.032955159373311727
+  ],
+  "share_of_hidden_defaults_in_top_20pct": 0.3965449548488418,
+  "profile_riskiest_10pct": {
+    "LIMIT_BAL": 80000.0,
+    "utilisation_now": 0.067,
+    "months_late": 1.0,
+    "months_since_late": 3.0,
+    "pay_ratio_mean": 0.43197453795093327,
+    "months_paid_nothing": 1.0,
+    "paid_total_vs_limit": 0.11703333333333334
+  },
+  "profile_safest_half": {
+    "LIMIT_BAL": 200000.0,
+    "utilisation_now": 0.2386375,
+    "months_late": 0.0,
+    "months_since_late": 6.0,
+    "pay_ratio_mean": 0.23008279735678355,
+    "months_paid_nothing": 0.0,
+    "paid_total_vs_limit": 0.1649142857142857
+  }
+}
