@@ -1,0 +1,5 @@
+# docs/ is the website, so count it in GitHub's language bar
+docs/** linguist-documentation=false
+# Exported data, not hand-written code
+docs/model.js linguist-generated=true
+docs/customers.js linguist-generated=true
