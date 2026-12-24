@@ -1,6 +1,6 @@
 # Full report
 
-[Back to the project page](README.md) | [Try the demo](https://akshatve.github.io/Credit-Card-Default-Predictor/)
+[Back to the project page](README.md) | [Try the demo](https://vermakshat.com/Credit-Card-Default-Predictor/)
 
 ![Hidden defaulters](figures/1_hidden_defaulters.png)
 
@@ -70,7 +70,7 @@ Removing sex, age, education and marriage costs about 0.0015 AUC, so the final m
 
 ## 9. The live demo
 
-The customer view and the "beat the model" game in the [live demo](https://akshatve.github.io/Credit-Card-Default-Predictor/) use the final model's predictions for the locked test customers. In a simulation of 100,000 random deals of five defaulters and five others, the model found 3.6 of the 5 on average (3.2 when nobody is currently late), against 2.5 for guessing.
+The customer view and the "beat the model" game in the [live demo](https://vermakshat.com/Credit-Card-Default-Predictor/) use the final model's predictions for the locked test customers. In a simulation of 100,000 random deals of five defaulters and five others, the model found 3.6 of the 5 on average (3.2 when nobody is currently late), against 2.5 for guessing.
 
 The predictor at the top of the page uses a smaller model trained on the same development data. Its trees have one split each, so a prediction is a sum of one curve per input and the page can show every input's exact share. It scores 0.779 AUC in cross-validation, against 0.791 for the full model. It was not scored on the locked test set.
 

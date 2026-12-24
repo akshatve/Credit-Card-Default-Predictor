@@ -1,13 +1,13 @@
 ![Credit Card Default Predictor](figures/banner.png)
 
-[![Live demo](https://img.shields.io/badge/live_demo-try_it-257de0)](https://akshatve.github.io/Credit-Card-Default-Predictor/)
+[![Live demo](https://img.shields.io/badge/live_demo-try_it-257de0)](https://vermakshat.com/Credit-Card-Default-Predictor/)
 ![Python](https://img.shields.io/badge/python-3-257de0)
 ![Model](https://img.shields.io/badge/model-XGBoost-257de0)
 [![Data](https://img.shields.io/badge/data-CC_BY_4.0-666666)](https://doi.org/10.24432/C55S3H)
 
 **Almost half of the people who default on their credit card weren't late the month before.** This project looks for them, asks how much a model can really know, and works out when it's worth acting on.
 
-## [Try the live demo](https://akshatve.github.io/Credit-Card-Default-Predictor/)
+## [Try the live demo](https://vermakshat.com/Credit-Card-Default-Predictor/)
 
 - **Predict:** change a customer's details and see their risk, and exactly what moves it.
 - **Play:** ten real customers, five defaulted. Can you pick them better than the model does?
@@ -15,7 +15,7 @@
 
 It runs entirely in your browser, with no frameworks or tracking.
 
-[![The interactive demo](figures/demo.gif)](https://akshatve.github.io/Credit-Card-Default-Predictor/)
+[![The interactive demo](figures/demo.gif)](https://vermakshat.com/Credit-Card-Default-Predictor/)
 
 ## What I found
 
