@@ -1,93 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credit Card Default Predictor</title>
-<meta name="description" content="Predict credit card default, see why, and try to beat a model tested on real customers.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect y='4' width='24' height='16' rx='3' fill='%234f8cff'/><rect y='8' width='24' height='3' fill='%23ffffff'/></svg>">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="wrap top">
-  <a class="brand" href="#lab">Credit Card Default Predictor</a>
-  <nav><a href="#lab">Predict</a><a href="#game">Play</a><a href="#crowd">Explore</a><a href="https://github.com/akshatve/Credit-Card-Default-Predictor">GitHub</a></nav>
-</header>
-<main class="wrap">
-<section id="lab" aria-labelledby="labTitle">
-  <h1 id="labTitle">Will this customer pay next month?</h1>
-  <p class="lead">Almost half of the people who default weren't late the month before. Change the details and see what the model notices.</p>
-  <div class="lab">
-    <div class="panel result">
-      <div class="plastic" id="plastic">
-        <div class="plastic-row"><span class="chip"></span><span id="cardStatus"></span></div>
-        <div class="digits" aria-hidden="true">•••• •••• •••• 2005</div>
-        <div class="plastic-row"><div><small>Balance</small><b id="cardBalance"></b></div><div><small>Limit</small><b id="cardLimit"></b></div></div>
-      </div>
-      <div class="gauge">
-        <svg viewBox="0 0 220 122" aria-hidden="true"><path class="arc" d="M16 110A94 94 0 0 1 204 110" pathLength="100"/><path class="arc value" id="arc" d="M16 110A94 94 0 0 1 204 110" pathLength="100"/><line id="tick" x1="110" y1="8" x2="110" y2="26"/></svg>
-        <div class="gauge-text"><div id="risk"></div><span>chance of default</span></div>
-      </div>
-      <p id="rank"></p>
-      <h2 class="h3">Why</h2>
-      <div class="why" id="why"></div>
-      <div class="ends"><span>← lowers risk</span><span>raises risk →</span></div>
-      <div class="decision"><b id="stamp"></b><p id="maths" aria-live="polite"></p></div>
-    </div>
-    <div class="panel controls">
-      <h2 class="h3">Start from an example</h2>
-      <div class="seg" id="presets" role="group" aria-label="Example customers"></div>
-      <div class="field"><label for="limit">Credit limit <output id="limitOut"></output></label><input type="range" id="limit" min="10000" max="500000" step="10000"></div>
-      <div class="field"><label for="balance">Balance <output id="balanceOut"></output></label><input type="range" id="balance" min="0" max="500000" step="1000"></div>
-      <div class="field"><label for="payment">Last payment <output id="paymentOut"></output></label><input type="range" id="payment" min="0" max="50000" step="500"></div>
-      <div class="field"><label for="latest">This month</label>
-        <select id="latest"><option value="0">Paid in full</option><option value="1">Paid part of the bill</option><option value="2">One month late</option><option value="3">Two or more months late</option></select></div>
-      <div class="field"><label id="monthsLabel">Earlier months <span class="note">Tap to mark late</span></label><div class="months" id="months" role="group" aria-labelledby="monthsLabel"></div></div>
-      <details><summary>Cost of calling them</summary>
-        <div class="field"><label for="cost">Cost of a call <output id="costOut"></output></label><input type="range" id="cost" min="100" max="2000" step="100"></div>
-        <div class="field"><label for="saved">Share of balance a call saves <output id="savedOut"></output></label><input type="range" id="saved" min="2" max="40" step="1"></div>
-      </details>
-      <p class="mini" aria-hidden="true">Chance of default <b id="mini"></b></p>
-    </div>
-  </div>
-</section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Credit Card Default Predictor</title>
+    <meta
+      name="description"
+      content="Predict credit card default, see why, and try to beat a model tested on real customers."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect y='4' width='24' height='16' rx='3' fill='%234f8cff'/><rect y='8' width='24' height='3' fill='%23ffffff'/></svg>"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="#lab">Credit Card Default Predictor</a>
+      <nav>
+        <a href="#lab">Predict</a><a href="#game">Play</a><a href="#crowd">Explore</a
+        ><a href="https://github.com/akshatve/Credit-Card-Default-Predictor">GitHub</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section id="lab" aria-labelledby="labTitle">
+        <h1 id="labTitle">Will this customer pay next month?</h1>
+        <p class="lead">
+          Almost half of the people who default weren't late the month before. Change the details
+          and see what the model notices.
+        </p>
+        <div class="lab">
+          <div class="panel result">
+            <div class="plastic" id="plastic">
+              <div class="plastic-row"><span class="chip"></span><span id="cardStatus"></span></div>
+              <div class="digits" aria-hidden="true">•••• •••• •••• 2005</div>
+              <div class="plastic-row">
+                <div><small>Balance</small><b id="cardBalance"></b></div>
+                <div><small>Limit</small><b id="cardLimit"></b></div>
+              </div>
+            </div>
+            <div class="gauge">
+              <svg viewBox="0 0 220 122" aria-hidden="true">
+                <path class="arc" d="M16 110A94 94 0 0 1 204 110" pathLength="100" />
+                <path class="arc value" id="arc" d="M16 110A94 94 0 0 1 204 110" pathLength="100" />
+                <line id="tick" x1="110" y1="8" x2="110" y2="26" />
+              </svg>
+              <div class="gauge-text">
+                <div id="risk"></div>
+                <span>chance of default</span>
+              </div>
+            </div>
+            <p id="rank"></p>
+            <h2 class="h3">Why</h2>
+            <div class="why" id="why"></div>
+            <div class="ends"><span>← lowers risk</span><span>raises risk →</span></div>
+            <div class="decision">
+              <b id="stamp"></b>
+              <p id="maths" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="panel controls">
+            <h2 class="h3">Start from an example</h2>
+            <div class="seg" id="presets" role="group" aria-label="Example customers"></div>
+            <div class="field">
+              <label for="limit">Credit limit <output id="limitOut"></output></label
+              ><input type="range" id="limit" min="10000" max="500000" step="10000" />
+            </div>
+            <div class="field">
+              <label for="balance">Balance <output id="balanceOut"></output></label
+              ><input type="range" id="balance" min="0" max="500000" step="1000" />
+            </div>
+            <div class="field">
+              <label for="payment">Last payment <output id="paymentOut"></output></label
+              ><input type="range" id="payment" min="0" max="50000" step="500" />
+            </div>
+            <div class="field">
+              <label for="latest">This month</label>
+              <select id="latest">
+                <option value="0">Paid in full</option>
+                <option value="1">Paid part of the bill</option>
+                <option value="2">One month late</option>
+                <option value="3">Two or more months late</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="monthsLabel"
+                >Earlier months <span class="note">Tap to mark late</span></label
+              >
+              <div class="months" id="months" role="group" aria-labelledby="monthsLabel"></div>
+            </div>
+            <details>
+              <summary>Cost of calling them</summary>
+              <div class="field">
+                <label for="cost">Cost of a call <output id="costOut"></output></label
+                ><input type="range" id="cost" min="100" max="2000" step="100" />
+              </div>
+              <div class="field">
+                <label for="saved"
+                  >Share of balance a call saves <output id="savedOut"></output></label
+                ><input type="range" id="saved" min="2" max="40" step="1" />
+              </div>
+            </details>
+            <p class="mini" aria-hidden="true">Chance of default <b id="mini"></b></p>
+          </div>
+        </div>
+      </section>
 
-<section id="game" aria-labelledby="gameTitle">
-  <h2 id="gameTitle">Can you beat the model?</h2>
-  <p class="lead">Ten real customers. Exactly five defaulted the next month. Pick the five.</p>
-  <div class="bar-row"><label class="switch"><input type="checkbox" id="hard"> Hard mode: nobody is late this month</label><span id="tally"></span></div>
-  <div class="cards" id="cards"></div>
-  <div class="bar-row action"><button class="primary" id="go"></button><p id="result" aria-live="polite"></p></div>
-  <p class="note legend"><i class="s0"></i>paid in full <i class="s1"></i>paid part <i class="s2"></i>months late. Guessing gets 2.5 right on average; the model gets about 3.6, or 3.2 in hard mode.</p>
-</section>
+      <section id="game" aria-labelledby="gameTitle">
+        <h2 id="gameTitle">Can you beat the model?</h2>
+        <p class="lead">
+          Ten real customers. Exactly five defaulted the next month. Pick the five.
+        </p>
+        <div class="bar-row">
+          <label class="switch"
+            ><input type="checkbox" id="hard" /> Hard mode: nobody is late this month</label
+          ><span id="tally"></span>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="bar-row action">
+          <button class="primary" id="go"></button>
+          <p id="result" aria-live="polite"></p>
+        </div>
+        <p class="note legend">
+          <i class="s0"></i>paid in full <i class="s1"></i>paid part <i class="s2"></i>months late.
+          Guessing gets 2.5 right on average; the model gets about 3.6, or 3.2 in hard mode.
+        </p>
+      </section>
 
-<section id="crowd" aria-labelledby="crowdTitle">
-  <h2 id="crowdTitle">See every customer</h2>
-  <p class="lead">Each square is one of <span data-n="all"></span> real customers the model never saw while learning. Red squares defaulted.</p>
-  <div class="panel">
-    <div class="seg" id="views" role="group" aria-label="Views">
-      <button data-scene="1">Everyone</button><button data-scene="2">Late or not</button><button data-scene="3">Sorted by risk</button><button data-scene="4">Who to call</button>
-    </div>
-    <div class="captions" aria-live="polite">
-      <p data-scene="1"><b><span data-n="bad"></span> customers defaulted.</b> That's more than one in five, and from here they look scattered at random.</p>
-      <p data-scene="2"><b>Half of the defaulters weren't late.</b> <span data-n="badLate"></span> were already behind on payments, but <span data-n="badQuiet"></span> were not.</p>
-      <p data-scene="3"><b>The model finds a pattern in the quiet group.</b> These customers aren't late. Split into ten equal groups by predicted risk, the riskiest defaults at <span data-n="top"></span> and the safest at <span data-n="low"></span>.</p>
-      <p data-scene="4"><b>You run the bank.</b> A call costs NT$500 and saves 10% of a defaulter's balance. The best calls are on the left. How many would you make?</p>
-    </div>
-    <div class="stage"><canvas id="field" role="img"></canvas></div>
-    <div class="play" id="play">
-      <div class="field"><label for="calls">Calls <output id="callsOut"></output></label><input type="range" id="calls" min="0" step="1"></div>
-      <dl><div><dt>Defaulters reached</dt><dd id="reached"></dd></div><div><dt>Unneeded calls</dt><dd id="wasted"></dd></div><div><dt>Net gain</dt><dd id="net"></dd></div></dl>
-      <div class="bar-row action"><button id="modelCalls">Use the model's choice</button><p class="note" id="callNote" aria-live="polite"></p></div>
-    </div>
-  </div>
-</section>
-</main>
-<footer class="wrap">
-  <p><strong>For learning only, not for real credit decisions.</strong> The data covers one bank in Taiwan in 2005, amounts are in New Taiwan dollars, and the call cost and saving are assumptions. The models find patterns, not causes, and don't use sex, age, education or marital status. Nothing you do here leaves this page.</p>
-  <p>The game and customer view use the full model (ROC-AUC 0.778 on these customers). The predictor at the top uses a simpler one (0.779 in cross-validation, against 0.791 for the full model) whose predictions can be broken down exactly. Data: <a href="https://doi.org/10.24432/C55S3H">Yeh (2009), UCI</a>, CC BY 4.0. <a href="https://github.com/akshatve/Credit-Card-Default-Predictor">Code and full report</a>.</p>
-</footer>
-<script src="model.js"></script><script src="customers.js"></script><script src="risk.js"></script>
-<script src="story.js"></script><script src="game.js"></script><script src="lab.js"></script>
-</body>
+      <section id="crowd" aria-labelledby="crowdTitle">
+        <h2 id="crowdTitle">See every customer</h2>
+        <p class="lead">
+          Each square is one of <span data-n="all"></span> real customers the model never saw while
+          learning. Red squares defaulted.
+        </p>
+        <div class="panel">
+          <div class="seg" id="views" role="group" aria-label="Views">
+            <button data-scene="1">Everyone</button><button data-scene="2">Late or not</button
+            ><button data-scene="3">Sorted by risk</button
+            ><button data-scene="4">Who to call</button>
+          </div>
+          <div class="captions" aria-live="polite">
+            <p data-scene="1">
+              <b><span data-n="bad"></span> customers defaulted.</b> That's more than one in five,
+              and from here they look scattered at random.
+            </p>
+            <p data-scene="2">
+              <b>Half of the defaulters weren't late.</b> <span data-n="badLate"></span> were
+              already behind on payments, but <span data-n="badQuiet"></span> were not.
+            </p>
+            <p data-scene="3">
+              <b>The model finds a pattern in the quiet group.</b> These customers aren't late.
+              Split into ten equal groups by predicted risk, the riskiest defaults at
+              <span data-n="top"></span> and the safest at <span data-n="low"></span>.
+            </p>
+            <p data-scene="4">
+              <b>You run the bank.</b> A call costs NT$500 and saves 10% of a defaulter's balance.
+              The best calls are on the left. How many would you make?
+            </p>
+          </div>
+          <div class="stage"><canvas id="field" role="img"></canvas></div>
+          <div class="play" id="play">
+            <div class="field">
+              <label for="calls">Calls <output id="callsOut"></output></label
+              ><input type="range" id="calls" min="0" step="1" />
+            </div>
+            <dl>
+              <div>
+                <dt>Defaulters reached</dt>
+                <dd id="reached"></dd>
+              </div>
+              <div>
+                <dt>Unneeded calls</dt>
+                <dd id="wasted"></dd>
+              </div>
+              <div>
+                <dt>Net gain</dt>
+                <dd id="net"></dd>
+              </div>
+            </dl>
+            <div class="bar-row action">
+              <button id="modelCalls">Use the model's choice</button>
+              <p class="note" id="callNote" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <p>
+        <strong>For learning only, not for real credit decisions.</strong> The data covers one bank
+        in Taiwan in 2005, amounts are in New Taiwan dollars, and the call cost and saving are
+        assumptions. The models find patterns, not causes, and don't use sex, age, education or
+        marital status. Nothing you do here leaves this page.
+      </p>
+      <p>
+        The game and customer view use the full model (ROC-AUC 0.778 on these customers). The
+        predictor at the top uses a simpler one (0.779 in cross-validation, against 0.791 for the
+        full model) whose predictions can be broken down exactly. Data:
+        <a href="https://doi.org/10.24432/C55S3H">Yeh (2009), UCI</a>, CC BY 4.0.
+        <a href="https://github.com/akshatve/Credit-Card-Default-Predictor">Code and full report</a
+        >.
+      </p>
+    </footer>
+    <script src="data/model.js"></script>
+    <script src="data/customers.js"></script>
+    <script src="js/risk.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/predict.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/crowd.js"></script>
+  </body>
 </html>

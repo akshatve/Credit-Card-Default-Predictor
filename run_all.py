@@ -1,17 +1,38 @@
-"""Run every experiment, then the locked test, then draw the charts (~1-2 min)."""
+"""Run the whole project: every experiment, then the charts. Takes 1-2 minutes."""
+
 import subprocess
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-PY = [sys.executable, "-W", "ignore"]
-scripts = sorted((ROOT / "experiments").glob("[1-6]_*.py"))
 
-subprocess.run(PY + [scripts[0]], check=True, stdout=subprocess.DEVNULL)  # also fetches data
-jobs = [(s, subprocess.Popen(PY + [s], stdout=subprocess.DEVNULL)) for s in scripts[1:5]]
-for script, job in jobs:
-    if job.wait():
-        sys.exit(f"{script.name} failed")
-    print("done", script.name)
-subprocess.run(PY + [scripts[5]], check=True, stdout=subprocess.DEVNULL)
-subprocess.run(PY + [ROOT / "make_charts.py"], check=True)
+def start(module):
+    """Start a Python file in the background, e.g. experiments.history."""
+    return subprocess.Popen([sys.executable, "-W", "ignore", "-m", module], stdout=subprocess.DEVNULL)
+
+
+def wait_for(module, process):
+    if process.wait() != 0:
+        sys.exit(f"{module} failed")
+    print("Finished", module)
+
+
+def main():
+    # This one runs first because it also downloads the data.
+    wait_for("experiments.data_check", start("experiments.data_check"))
+
+    # These don't depend on each other, so run them at the same time.
+    modules = [
+        "experiments.history",
+        "experiments.hidden_defaulters",
+        "experiments.explain_model",
+        "experiments.fairness",
+    ]
+    processes = [start(module) for module in modules]
+    for module, process in zip(modules, processes):
+        wait_for(module, process)
+
+    wait_for("experiments.final_test", start("experiments.final_test"))
+    wait_for("make_charts", start("make_charts"))
+
+
+if __name__ == "__main__":
+    main()
